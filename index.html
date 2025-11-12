@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auto Tabs Section</title>
+    <style>
+        .tabs-container {
+            max-width: 1280px;
+            margin: auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .tabs-header {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            justify-content: space-between;
+            align-items: center;
+            background: #f0f6ff;
+            padding: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: #3C83F6;
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        .live-dot {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            color: #111;
+        }
+
+        .live-dot span {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        .tab-content {
+            padding: 2rem;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .status-box {
+            background: #f0f7ff;
+            border-left: 4px solid #2563eb;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .stat {
+            flex: 1;
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .progress-bar {
+            height: 10px;
+            border-radius: 10px;
+            background: #fde68a;
+            margin-top: 0.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress {
+            height: 100%;
+            background: #fbbf24;
+            width: 67%;
+            transition: width 0.4s ease;
+        }
+
+        @media (max-width: 768px) {
+            .tabs-header {
+                /* grid-template-columns: repeat(2, 1fr); */
+                overflow-x: auto;
+                gap: 1rem;
+            }
+
+            .tab-btn {
+                padding: 0.8rem;
+                font-size: 0.7rem;
+            }
+
+            .live-dot {
+                grid-column: span 2;
+                justify-content: center;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem;
+            }
+
+            .tabs-header {
+                /* grid-template-columns: 1fr; */
+                overflow-x: auto;
+            }
+
+            .live-dot {
+                grid-column: span 1;
+            }
+
+            .tab-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="tabs-container">
+        <div class="tabs-header">
+            <div class="tab-btn active" data-tab="tab1">🔍 Google Maps Search<br><small>Step 1: Automated search</small>
+            </div>
+            <div class="tab-btn" data-tab="tab2">🧾 Data Extraction<br><small>Step 2: Real-time scraping</small></div>
+            <div class="tab-btn" data-tab="tab3">📤 Structured Export<br><small>Step 3: Data processing</small></div>
+            <div class="live-dot" style="display: flex; align-items: center; justify-content: end;"><span></span> Live
+                demo</div>
+        </div>
+
+        <div class="tab-content" id="tab1">
+            <div class="status-box">
+                <strong>Google maps scraper active</strong><br>
+                Searching: restaurants in New York, NY
+            </div>
+            <div class="status-box" style="background:#ecfdf5; border-left-color:#22c55e;">
+                <strong>Businesses found</strong><br>
+                <h2 style="color:#22c55e;">1,247</h2>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <strong>With Phone Numbers</strong>
+                    <h3>892</h3>
+                </div>
+                <div class="stat">
+                    <strong>With Email Addresses</strong>
+                    <h3>634</h3>
+                </div>
+            </div>
+            <div class="status-box" style="background:#fffbe6; border-left-color:#facc15;">
+                <strong>Google maps scraping status</strong>
+                <div class="progress-bar">
+                    <div class="progress" style="width:67%"></div>
+                </div>
+                <small>67%</small>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab2" style="display:none;">
+            <div class="status-box">
+                <strong>Data extraction in progress...</strong><br>
+                Extracting contact data and metadata from Google Maps listings.
+            </div>
+            <div class="status-box" style="background:#ecfdf5; border-left-color:#22c55e;">
+                <strong>Records scraped</strong><br>
+                <h2 style="color:#22c55e;">942</h2>
+            </div>
+            <div class="status-box" style="background:#fffbe6; border-left-color:#facc15;">
+                <strong>Extraction progress</strong>
+                <div class="progress-bar">
+                    <div class="progress" style="width:45%"></div>
+                </div>
+                <small>45%</small>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab3" style="display:none;">
+            <div class="status-box">
+                <strong>Data ready for export</strong><br>
+                Structured into CSV & JSON formats.
+            </div>
+            <div class="status-box" style="background:#ecfdf5; border-left-color:#22c55e;">
+                <strong>Processed records</strong><br>
+                <h2 style="color:#22c55e;">1,247</h2>
+            </div>
+            <div class="status-box" style="background:#fffbe6; border-left-color:#facc15;">
+                <strong>Exporting status</strong>
+                <div class="progress-bar">
+                    <div class="progress" style="width:85%"></div>
+                </div>
+                <small>85%</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+        let currentTab = 0;
+
+        function showTab(index) {
+            tabs.forEach(btn => btn.classList.remove('active'));
+            contents.forEach(content => content.style.display = 'none');
+            tabs[index].classList.add('active');
+            contents[index].style.display = 'block';
+        }
+
+        // Manual click
+        tabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => {
+                currentTab = i;
+                showTab(i);
+            });
+        });
+
+        // Auto slider
+        setInterval(() => {
+            currentTab = (currentTab + 1) % tabs.length;
+            showTab(currentTab);
+        }, 5000);
+    </script>
+
+</body>
+
+</html>
